@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Sign up' if mode=='register' else 'Log in' }} · StudyHub{% endblock %}
+{% block content %}
+<section class="auth card reveal">
+  <div class="brand-top"><span class="dot"></span>StudyHub</div>
+  <h2>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h2>
+  <p class="muted sub">{{ 'Join to unlock free notes and papers.' if mode=='register' else 'Log in to access your study material.' }}</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if mode=='register' %}
+      <label>Full name<input name="name" required autocomplete="name"></label>
+    {% endif %}
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Password<input type="password" name="password" required minlength="6"
+      autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}"></label>
+    <button class="btn wide">{{ 'Sign up' if mode=='register' else 'Log in' }}</button>
+  </form>
+  <p class="muted">
+    {% if mode=='register' %}Already registered? <a href="{{ url_for('login') }}">Log in</a>
+    {% else %}New here? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}
+  </p>
+</section>
+{% endblock %}

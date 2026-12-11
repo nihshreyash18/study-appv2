@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if r else 'Add' }} resource · StudyHub{% endblock %}
+{% block content %}
+<section class="auth card wide reveal">
+  <h2>{{ 'Edit resource' if r else 'Add resource' }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Title<input name="title" required value="{{ r.title if r }}"></label>
+    <label>Subject
+      <select name="subject" required>
+        <option value="" disabled {{ 'selected' if not r }}>Choose a subject…</option>
+        {% for slug, name, icon in SUBJECTS %}<option value="{{ slug }}" {{ 'selected' if r and r.subject==slug }}>{{ icon }} {{ name }}</option>{% endfor %}
+      </select></label>
+    <label>Description<textarea name="description" rows="3">{{ r.description if r }}</textarea></label>
+    <label>Upload PDF {% if r and r.filename %}<small>(current: {{ r.original_name }} — choose a new one to replace)</small>{% endif %}
+      <input type="file" name="file"></label>
+    <label>…or external link<input name="link" placeholder="https://" value="{{ r.link if r and r.link }}"></label>
+    <div class="row">
+      <button class="btn">Save</button>
+      <a class="btn ghost" href="{{ url_for('admin') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

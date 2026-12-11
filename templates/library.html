@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ SN[subject] if subject else 'Library' }} · StudyHub{% endblock %}
+{% block content %}
+<h2 class="page-title reveal">{{ SN[subject] ~ ' resources' if subject else 'Library' }}</h2>
+
+{% if need_fb %}
+<div class="flash info reveal">💬 Quick step: <a href="{{ url_for('feedback', next=request.path) }}"><b>give us feedback</b></a> once to unlock downloads.</div>
+{% endif %}
+
+<div class="subjects reveal d1">
+  <a class="chip {{ 'on' if not subject }}" href="{{ url_for('library') }}">All</a>
+  {% for slug, name, icon in SUBJECTS %}
+    <a class="chip {{ 'on' if subject==slug }}" href="{{ url_for('subject_page', slug=slug) }}">{{ icon }} {{ name }} <small>{{ counts.get(slug, 0) }}</small></a>
+  {% endfor %}
+</div>
+
+<form class="filters reveal d1" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search {{ SN[subject] if subject else 'all' }} notes, papers, guides…">
+  <button class="btn small">Search</button>
+</form>
+
+<div class="grid">
+  {% for r in items %}
+  <article class="card tilt reveal">
+    <span class="tag">{{ SN.get(r.subject, r.subject) }}</span>
+    <h3>{{ r.title }}</h3>
+    <p>{{ r.description }}</p>
+    <div class="row">
+      <a class="btn small" href="{{ url_for('download', rid=r.id) }}">{{ 'Open link' if r.link and not r.filename else 'Download PDF' }}</a>
+      {% if r.id in got %}<span class="saved">✓ Saved to My Downloads</span>{% endif %}
+    </div>
+  </article>
+  {% else %}
+  <p class="muted">No resources here yet — check back soon.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Feedback · StudyHub{% endblock %}
+{% block content %}
+<section class="auth card wide reveal">
+  <h2>Your feedback</h2>
+  <p class="muted" style="text-align:left;margin:0 0 18px">Tell us how StudyHub is working for you. It takes 20 seconds{% if require_fb %} and unlocks your downloads{% endif %}.</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="stars-input" role="radiogroup" aria-label="Rating">
+      {% for i in [5,4,3,2,1] %}
+        <input type="radio" id="s{{ i }}" name="rating" value="{{ i }}" required><label for="s{{ i }}" title="{{ i }} stars">★</label>
+      {% endfor %}
+    </div>
+    <label>Your message
+      <textarea name="message" rows="4" required minlength="5" maxlength="1000" placeholder="What's helpful? What should we add or fix?"></textarea></label>
+    <button class="btn wide">Submit feedback</button>
+  </form>
+</section>
+
+{% if mine %}
+<h3 class="section reveal">Your previous feedback</h3>
+<div class="grid">
+  {% for f in mine %}
+  <article class="card reveal"><span class="tag">{{ '★' * f.rating }}{{ '☆' * (5 - f.rating) }}</span><p>{{ f.message }}</p><small class="muted">{{ f.created }}</small></article>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

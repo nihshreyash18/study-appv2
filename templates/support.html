@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Support · StudyHub{% endblock %}
+{% block content %}
+<section class="hero" style="padding-bottom:3vh">
+  <p class="eyebrow reveal">We're here to help</p>
+  <h1 class="reveal d1" style="font-size:clamp(2.2rem,5vw,3.6rem)">Need <span class="grad">support?</span></h1>
+  <p class="lead reveal d2">Can't log in, a file won't open, or something looks wrong? Email us and we'll get back to you.</p>
+  <div class="cta reveal d3">
+    {% for e in support_emails %}
+    <a class="btn {{ 'ghost' if not loop.first }}" href="mailto:{{ e }}?subject=StudyHub%20support">✉ {{ e }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="features">
+  <article class="card tilt reveal"><h3>🔑 Forgot password?</h3><p>Email us from the address you signed up with and the admin will reset it for you.</p></article>
+  <article class="card tilt reveal d1"><h3>📄 File not opening?</h3><p>Make sure you have a PDF reader installed, then try downloading again from My Downloads.</p></article>
+  <article class="card tilt reveal d2"><h3>📚 Request a resource</h3><p>Missing notes for a chapter? Tell us the subject and topic and we'll add it.</p></article>
+</section>
+<p class="muted reveal" style="text-align:center;margin-top:34px">Already using StudyHub? You can also <a href="{{ url_for('feedback') }}">send feedback</a>.</p>
+{% endblock %}
